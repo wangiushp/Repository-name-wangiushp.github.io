@@ -235,10 +235,13 @@ body {
 
 /* ページヘッダー(見出し部分) */
 .page-header {
-    text-align: center;
-    padding: 40px 20px 40px 20px;
-    flex-shrink: 0;
-    position: relative;
+text-align: center;
+padding: 40px 20px 40px 20px;
+flex-shrink: 0;
+position: sticky;
+top: 80px; /* ヘッダーメニューの高さ分下げる */
+background: rgba(255, 255, 255, 0.95); /* 背景を少し不透明に */
+z-index: 10;
 }
 
 .page-header::after {
@@ -271,6 +274,7 @@ body {
     flex: 1;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    max-height: calc(100vh - 80px - 200px - 100px); /* ヘッダー - サブタイトル - フッター */
 }
 
 .page-content::-webkit-scrollbar {
